@@ -1,14 +1,14 @@
-# BF16 MAC Unit — ULX3S FPGA Test Project
+# MAC Units — ULX3S FPGA Test Project
 
 ## Overview
 
-Tests a 3-stage pipelined BF16 multiply-accumulate unit on the Radiona ULX3S
+Tests a multiply-accumulate unit on the Radiona ULX3S
 (ECP5 85F) using the open-source toolchain (yosys + nextpnr + openFPGALoader).
 
-The design wraps the MAC with a UART interface so a host PC can send BF16
-operand pairs and read back the FP32 accumulator.
+The design wraps the MAC with a UART interface so a host PC can send
+operand pairs and read back the accumulator.
 
-## Files
+## Files (Example for BF16)
 
 | File          | Description                                         |
 |---------------|-----------------------------------------------------|
@@ -72,7 +72,7 @@ an 8-element dot product, and a throughput measurement.
 | `0x01`  | `a_hi a_lo b_hi b_lo`  | 4 bytes of `acc`   |
 | `0x02`  | (none)                 | `0x00` (ack)       |
 
-Accumulator output is 32-bit FP32 (1s + 8e + 23m), sent MSB first.
+Accumulator output is sent MSB first.
 
 ## Reset
 
